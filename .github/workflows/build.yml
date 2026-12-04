@@ -29,6 +29,8 @@ jobs:
 
       - name: Build debug APK
         working-directory: ${{ env.ROOT }}
+        env:
+          VERSION_CODE: ${{ github.run_number }}
         run: gradle assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
